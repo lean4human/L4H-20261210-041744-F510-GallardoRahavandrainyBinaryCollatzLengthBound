@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb{F}_2[x]$ and put $M_1=x^2+x+1$.",
+      "id": "field-and-multiplier",
+      "lean_fragment": "noncomputable def GallardoRahavandrainyLengthBoundTarget.M : (ZMod 2)[X] :=\n  X ^ 2 + X + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonzero polynomial $S$, write $v_x(S)$ and $v_{x+1}(S)$ for the multiplicities of the linear factors $x$ and $x+1$. Define the odd part by\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$",
+      "id": "root-multiplicities-and-odd-part",
+      "lean_fragment": "noncomputable def GallardoRahavandrainyLengthBoundTarget.oddPart\n    (S : (ZMod 2)[X]) : (ZMod 2)[X] :=\n  S /ₘ (X ^ S.rootMultiplicity 0 * (X - C 1) ^ S.rootMultiplicity 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonzero starting polynomial $A$, set $A_0=A$ and $A_1=\\operatorname{odd}(A)$. For each $k\\ge 1$, set\n$$\nA_{2k}=1+M_1A_{2k-1},\\qquad\nA_{2k+1}=\\operatorname{odd}(A_{2k}).\n$$",
+      "id": "initial-terms-and-recurrence",
+      "lean_fragment": "noncomputable def GallardoRahavandrainyLengthBoundTarget.oddSeq\n    (A : (ZMod 2)[X]) : ℕ → (ZMod 2)[X]\n  | 0 => GallardoRahavandrainyLengthBoundTarget.oddPart A\n  | k + 1 => GallardoRahavandrainyLengthBoundTarget.oddPart\n      (1 + GallardoRahavandrainyLengthBoundTarget.M *\n        GallardoRahavandrainyLengthBoundTarget.oddSeq A k)\n\n/-- The source term A_(2k), with A_0 equal to the starting polynomial. -/\nnoncomputable def GallardoRahavandrainyLengthBoundTarget.evenTerm\n    (A : (ZMod 2)[X]) (k : ℕ) : (ZMod 2)[X] :=\n  if k = 0 then A else\n    1 + GallardoRahavandrainyLengthBoundTarget.M *\n      GallardoRahavandrainyLengthBoundTarget.oddSeq A (k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m$ be the least positive integer such that $A_{2k}=x(x+1)$ and $A_{2k+1}=1$ for every $k\\ge m$, and set $r_A=m+1$ using the convention of Theorem 1.2.",
+      "id": "least-positive-terminal-index-and-length",
+      "lean_fragment": "noncomputable def GallardoRahavandrainyLengthBoundTarget.rA (A : (ZMod 2)[X]) : ℕ :=\n  sInf {m : ℕ | 1 ≤ m ∧ ∀ k, m ≤ k →\n    GallardoRahavandrainyLengthBoundTarget.evenTerm A k = X * (X + 1) ∧\n    GallardoRahavandrainyLengthBoundTarget.oddSeq A k = 1} + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a single polynomial $p\\in\\mathbb{N}[t]$ such that $r_A\\le p(\\deg A)$ for every $A\\in\\mathbb{F}_2[x]\\setminus\\{0\\}$?",
+      "id": "uniform-polynomial-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ p : ℕ[X], ∀ A : (ZMod 2)[X], A ≠ 0 →\n    GallardoRahavandrainyLengthBoundTarget.rA A ≤ p.eval A.natDegree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The starting polynomial $A$ is any nonzero element of $\\mathbb{F}_2[x]$.",
+      "id": "nonzero-domain",
+      "lean_fragment": "  ∃ p : ℕ[X], ∀ A : (ZMod 2)[X], A ≠ 0 →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-797a0782c17271eeefeb1e03781dd152ea9d4bd0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the full nonzero domain, two-root recurrence, persistent terminal pair and the convention r_A=m+1. It requires a single natural-coefficient polynomial upper bound.",
+      "credit": "Luis H. Gallardo and Olivier Rahavandrainy are the proposers in arXiv:2510.07530v1. Their Theorem 1.2 and Corollary 2.9 establish stabilization. TrureTuring proves the polynomial prediction in the pinned declaration result.",
+      "motivation": "The paper reports maxima computed by degree and asks whether one polynomial in the starting degree bounds the length of every binary polynomial Collatz orbit.",
+      "statement": "Work in $\\mathbb{F}_2[x]$ and put $M_1=x^2+x+1$. For a nonzero polynomial $S$, write $v_x(S)$ and $v_{x+1}(S)$ for the multiplicities of the linear factors $x$ and $x+1$. Define the odd part by\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$\nFor a nonzero starting polynomial $A$, set $A_0=A$ and $A_1=\\operatorname{odd}(A)$. For each $k\\ge 1$, set\n$$\nA_{2k}=1+M_1A_{2k-1},\\qquad\nA_{2k+1}=\\operatorname{odd}(A_{2k}).\n$$\nLet $m$ be the least positive integer such that $A_{2k}=x(x+1)$ and $A_{2k+1}=1$ for every $k\\ge m$, and set $r_A=m+1$ using the convention of Theorem 1.2.\n\nDoes there exist a single polynomial $p\\in\\mathbb{N}[t]$ such that $r_A\\le p(\\deg A)$ for every $A\\in\\mathbb{F}_2[x]\\setminus\\{0\\}$?",
+      "title": "Gallardo–Rahavandrainy’s polynomial length bound for binary polynomial Collatz sequences"
+    },
+    "zh": {
+      "contribution": "冻结目标写出二元多项式的两个根处的赋值、奇偶递推和持续终止对，采用定理 1.2 的长度约定，并量化一个统一的自然数系数上界多项式。",
+      "credit": "Luis H. Gallardo 和 Olivier Rahavandrainy 在 arXiv:2510.07530v1 提出多项式上界猜想，并在定理 1.2 及推论 2.9 建立终止。TrureTuring 的固定声明 result 证明该统一上界。",
+      "motivation": "论文计算了各次数的最长序列，据此提出统一增长问题：能否用起始多项式次数的同一个多项式控制所有非零二元多项式的序列长度。",
+      "statement": "在 $\\mathbb{F}_2[x]$ 中令 $M_1=x^2+x+1$。对非零多项式 $S$，记 $v_x(S)$ 和 $v_{x+1}(S)$ 分别为一次因子 $x$ 和 $x+1$ 的重数。定义 $S$ 的奇部分为\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$\n对非零起始多项式 $A$，令 $A_0=A$、$A_1=\\operatorname{odd}(A)$。对每个 $k\\ge 1$，令\n$$\nA_{2k}=1+M_1A_{2k-1},\\qquad\nA_{2k+1}=\\operatorname{odd}(A_{2k}).\n$$\n设 $m$ 为使得每个 $k\\ge m$ 都满足 $A_{2k}=x(x+1)$ 且 $A_{2k+1}=1$ 的最小正整数，并沿用定理 1.2 的约定，令 $r_A=m+1$。\n\n是否存在同一个多项式 $p\\in\\mathbb{N}[t]$，使得对每个 $A\\in\\mathbb{F}_2[x]\\setminus\\{0\\}$ 都有 $r_A\\le p(\\deg A)$？",
+      "title": "Gallardo–Rahavandrainy 的二元多项式 Collatz 序列长度多项式上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041744-F510-GallardoRahavandrainyBinaryCollatzLengthBound",
+  "review_scope": {
+    "boundary_cases": "A equal to 1, X, or X+1 gives the terminal pair at the first positive index and length 2. A equal to zero is outside the source domain.",
+    "correspondence": {
+      "conclusion": "The target asks for a single p in the natural polynomial ring with r_A at most p evaluated at the degree for every admissible A.",
+      "correspondence": "Natural parity indices encode the two source subsequences. On the nonzero domain natDegree is the ordinary degree and termination makes the natural infimum the least terminal index.",
+      "definitions": "Pages 3–4 give the two-element field, multiplier, root valuations and alternating polynomial recurrence. Theorem 1.2 specifies r_A=m+1.",
+      "hypotheses": "Only nonzeroness is required of the starting polynomial. Positivity applies to the recurrence step k and to the least terminal index m.",
+      "reviewer": "site-review-sOyv3DYAMd8gRuXQoIyhJ6zzFb-pnfM8LZx3Z-Ms5aE",
+      "scope": "The bound is the unnumbered Section 1 conjecture for arbitrary nonzero inputs. The Section 3 plateau and special-family conjectures have separate coordinates.",
+      "source_statement": "The unnumbered prediction on page 5 is that r_A is bounded by a polynomial in deg(A). Page 8 restates it for the maximum at fixed degree."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own dynamics. The separate proof cites the fixed TrureTuring claim. Definitional equality of the independently written and upstream dynamics is a topic CI check.",
+    "domains": "Inputs are elements of Polynomial (ZMod 2). Indices and degrees are natural numbers. The output polynomial is chosen in Polynomial Nat.",
+    "nonvacuity": "Each natural degree occurs among nonzero binary polynomials. The source stabilization theorem supplies a terminal tail for each of them.",
+    "preparer": "site-publication-797a0782c17271eeefeb1e03781dd152ea9d4bd0",
+    "reviewer": "site-review-sOyv3DYAMd8gRuXQoIyhJ6zzFb-pnfM8LZx3Z-Ms5aE",
+    "source_sha256": "98c90690085a8ab82ab4f6b0d8bfc3d881998da406f4b92467281cfdac617742",
+    "target_digest": "53294b05b9a1b92db4ffed22535e842ccf64e132067fa5d9ad447a8a4959b1b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luis H. Gallardo",
+      "Olivier Rahavandrainy"
+    ],
+    "locator": "§1, p. 5, unnumbered prediction beginning “However, several computations suggest that here also”. It is restated for the maximum at fixed degree in §3, p. 8.",
+    "path": "README.md",
+    "prior_credit": "Gallardo and Rahavandrainy establish eventual stabilization in Theorem 1.2 and Corollary 2.9. TrureTuring proves the uniform polynomial bound in D5.S1.Recurrence.GallardoRahavandrainyCollatzLengthBound.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7, with the witness p(t) = t² + 2. The same module proves the sharper estimate r_A ≤ 2 + ⌊deg(A)²/4⌋ in rA_quadratic.",
+    "revision": "797a0782c17271eeefeb1e03781dd152ea9d4bd0",
+    "sha256": "98c90690085a8ab82ab4f6b0d8bfc3d881998da406f4b92467281cfdac617742"
+  },
+  "source_digest": "98c90690085a8ab82ab4f6b0d8bfc3d881998da406f4b92467281cfdac617742",
+  "sources": {
+    "README.md": {
+      "sha256": "98c90690085a8ab82ab4f6b0d8bfc3d881998da406f4b92467281cfdac617742"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- The quadratic multiplier in the binary polynomial recurrence. -/\nnoncomputable def GallardoRahavandrainyLengthBoundTarget.M : (ZMod 2)[X] :=\n  X ^ 2 + X + 1\n\n/-- Remove all factors at the roots 0 and 1. Over ZMod 2, X - 1 = X + 1. -/\nnoncomputable def GallardoRahavandrainyLengthBoundTarget.oddPart\n    (S : (ZMod 2)[X]) : (ZMod 2)[X] :=\n  S /ₘ (X ^ S.rootMultiplicity 0 * (X - C 1) ^ S.rootMultiplicity 1)\n\n/-- The source term A_(2k+1) at index k of the odd subsequence. -/\nnoncomputable def GallardoRahavandrainyLengthBoundTarget.oddSeq\n    (A : (ZMod 2)[X]) : ℕ → (ZMod 2)[X]\n  | 0 => GallardoRahavandrainyLengthBoundTarget.oddPart A\n  | k + 1 => GallardoRahavandrainyLengthBoundTarget.oddPart\n      (1 + GallardoRahavandrainyLengthBoundTarget.M *\n        GallardoRahavandrainyLengthBoundTarget.oddSeq A k)\n\n/-- The source term A_(2k), with A_0 equal to the starting polynomial. -/\nnoncomputable def GallardoRahavandrainyLengthBoundTarget.evenTerm\n    (A : (ZMod 2)[X]) (k : ℕ) : (ZMod 2)[X] :=\n  if k = 0 then A else\n    1 + GallardoRahavandrainyLengthBoundTarget.M *\n      GallardoRahavandrainyLengthBoundTarget.oddSeq A (k - 1)\n\n/-- One plus the least positive index from which the terminal pair persists. -/\nnoncomputable def GallardoRahavandrainyLengthBoundTarget.rA (A : (ZMod 2)[X]) : ℕ :=\n  sInf {m : ℕ | 1 ≤ m ∧ ∀ k, m ≤ k →\n    GallardoRahavandrainyLengthBoundTarget.evenTerm A k = X * (X + 1) ∧\n    GallardoRahavandrainyLengthBoundTarget.oddSeq A k = 1} + 1\n\n/-- The uniform polynomial bound predicted in §1 of arXiv:2510.07530v1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ p : ℕ[X], ∀ A : (ZMod 2)[X], A ≠ 0 →\n    GallardoRahavandrainyLengthBoundTarget.rA A ≤ p.eval A.natDegree\n",
+    "state": "preparing",
+    "target_digest": "53294b05b9a1b92db4ffed22535e842ccf64e132067fa5d9ad447a8a4959b1b4"
+  },
+  "target_id": "proposition"
+}

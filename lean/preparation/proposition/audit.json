@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At both field elements 0 and 1 the multiplier evaluates to 1. The recurrence includes constant starts.",
+      "clause": "field-and-multiplier",
+      "conclusion": "The even transition uses the specified multiplier of degree two, as given in the source.",
+      "definitions": "ZMod 2 is the two-element field, its polynomial variable X denotes source x, and M is x squared plus x plus one.",
+      "dependencies": "This definition uses the Mathlib polynomial ring over ZMod 2 and is consumed by both recurrence definitions.",
+      "hypotheses": "The recurrence is considered for a nonzero polynomial over the fixed two-element field.",
+      "nonvacuity": "The constant polynomial 1 is an admissible start, and the fixed multiplier has leading coefficient 1.",
+      "quantifiers": "The ambient coefficient field and multiplier are fixed for every input and every step.",
+      "scope_and_credit": "Section 1, page 3 of Gallardo and Rahavandrainy defines this multiplier for their two-root process.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A missing root gives exponent zero. An already odd polynomial has divisor 1, including S equal to 1.",
+      "clause": "root-multiplicities-and-odd-part",
+      "conclusion": "Monic polynomial division leaves the unique odd factor with neither x nor x + 1 dividing it.",
+      "definitions": "Polynomial.rootMultiplicity 0 and 1 give the exponents. In characteristic two, X - C 1 represents x + 1.",
+      "dependencies": "The definition uses rootMultiplicity and monic polynomial division from Mathlib. Its factor at root 1 uses characteristic two.",
+      "hypotheses": "The odd-part factorization is read on nonzero S. The two monic linear factors are coprime, so their product of powers divides S.",
+      "nonvacuity": "For S equal to x(x+1) both exponents are one and the odd part is the nonzero constant 1.",
+      "quantifiers": "For each nonzero S the definition removes the full multiplicity at each of the two field roots.",
+      "scope_and_credit": "The factorization and the two valuations are on pages 3–4 of the paper. The frozen target expresses them using Mathlib.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to 1 the subtraction k-1 selects oddSeq A 0, which is A_1. The separate zero branch gives A_0.",
+      "clause": "initial-terms-and-recurrence",
+      "conclusion": "evenTerm A 0 is A, oddSeq A 0 is oddPart A, and at k at least 1 the even and odd transitions use the exact preceding indices in the source.",
+      "definitions": "evenTerm A k names A_(2k) and oddSeq A k names A_(2k+1). The recursive odd step at k+1 uses the even numerator formed from oddSeq A k.",
+      "dependencies": "Both sequence definitions use the frozen multiplier and odd part. Their natural indices encode the source indices by parity.",
+      "hypotheses": "A is nonzero. Whenever the previous odd term is nonzero, the product with the quadratic multiplier has degree at least two, so adding 1 preserves nonzeroness.",
+      "nonvacuity": "For A equal to 1, the first odd term is 1, the next even term is x(x+1), and its odd part is again 1.",
+      "quantifiers": "There is one orbit per admissible start A, with initial terms at indices 0 and 1 and the two recurrences for every integer k at least 1.",
+      "scope_and_credit": "The displayed recurrences on page 4 apply to every nonzero start, including the even starts considered in Section 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For A equal to 1, x, or x+1 the first odd term is 1, so the least positive m is 1 and the frozen length is 2.",
+      "clause": "least-positive-terminal-index-and-length",
+      "conclusion": "If the first odd 1 is A_(2j+1), the even transition gives the terminal pair one index later and keeps it there. A terminal even term forces the preceding odd term to be 1 by cancellation, so the least m is j+1.",
+      "definitions": "The set inside sInf exactly describes persistence of the even value X times (X+1) and the following odd value 1. The length is its least index plus one.",
+      "dependencies": "The formula uses the frozen even and odd sequences and natural sInf. The paper termination theorem justifies reading that infimum as a least index.",
+      "hypotheses": "On the admissible nonzero domain the terminal set is nonempty by Theorem 1.2 and Corollary 2.9. The minimum then exists by well-ordering.",
+      "nonvacuity": "The tail set for A equal to 1 contains m equal to 1. Eventual stabilization supplies a member for every admissible A.",
+      "quantifiers": "The natural infimum ranges over positive m for which both terminal identities hold at every natural k with m at most k.",
+      "scope_and_credit": "Page 4 gives the terminal pair and the convention r_A=m+1. The tables on pages 8–9 exhibit different counts of the stopping process. A fixed additive shift preserves the existence of a uniform polynomial bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the bound reads r_1 ≤ p(0). At degree one it covers exactly the two nonzero degree-one binary polynomials.",
+      "clause": "uniform-polynomial-upper-bound",
+      "conclusion": "The proposition asserts an upper bound r_A ≤ p(deg A). Choosing one p before A makes the bound uniform.",
+      "definitions": "The variable t indexes the degree input to p. For a nonzero polynomial A, natDegree is its usual degree and p.eval evaluates at that natural number.",
+      "dependencies": "The proposition only uses the frozen length, Mathlib natural polynomials and degree. At nonnegative integer inputs, any ordinary real polynomial bound admits a coefficientwise nonnegative integer upper envelope.",
+      "hypotheses": "All nonzero A in the binary polynomial ring are covered, including even polynomials and those of degree zero or one.",
+      "nonvacuity": "There are admissible nonzero polynomials of every natural degree, for instance X raised to that degree.",
+      "quantifiers": "One natural-coefficient polynomial is chosen before universally quantifying over all nonzero binary polynomial inputs.",
+      "scope_and_credit": "The authors predict this bound in Section 1, page 5 and restate it in Section 3, page 8. TrureTuring separately proves the claim at the pinned declaration result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero polynomial imposes no inequality. The nonzero constant and both linear polynomials are included.",
+      "clause": "nonzero-domain",
+      "conclusion": "Every input satisfying this guard is included in the same polynomial inequality.",
+      "definitions": "The type (ZMod 2)[X] represents F_2[x] and its zero element is the zero polynomial.",
+      "dependencies": "The guard belongs to the frozen proposition and ensures that the source degree and odd-part factorization have their intended meanings.",
+      "hypotheses": "The starting polynomial is nonzero, as specified on pages 3–4. No parity or positive-degree hypothesis is present.",
+      "nonvacuity": "The nonzero constant 1 satisfies the guard and has natural degree zero.",
+      "quantifiers": "The universal quantifier ranges over all binary polynomials and guards the inequality by the single condition A ≠ 0.",
+      "scope_and_credit": "This is the nonzero domain of Gallardo and Rahavandrainy’s recurrence and Theorem 1.2 in the cited arXiv version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "40ce031429e357281a92fa78c6f4ddadcc2596537c86a374fc71b830ec05b366",
+  "repository": "lean4human/L4H-20261210-041744-F510-GallardoRahavandrainyBinaryCollatzLengthBound",
+  "reviewer_operation": "site-review-sOyv3DYAMd8gRuXQoIyhJ6zzFb-pnfM8LZx3Z-Ms5aE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target account for the domain, multiplier, both root multiplicities, odd part, initial and recursive even and odd terms, persistence from the least positive terminal index, length convention and uniform upper-bound quantifiers. Pages 3–4 fix the dynamics and page 5 gives the conjecture. Page 8 restates it at fixed degree. The source tables count the stopping process differently. The explicit plus-one convention preserves polynomial boundedness under the fixed counting shift. Each excerpt is a literal substring of the frozen README and each Lean fragment is a literal substring of the frozen Target.",
+  "source_digest": "98c90690085a8ab82ab4f6b0d8bfc3d881998da406f4b92467281cfdac617742",
+  "target_id": "proposition"
+}
