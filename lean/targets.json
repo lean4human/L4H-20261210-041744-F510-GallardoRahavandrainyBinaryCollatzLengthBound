@@ -24,6 +24,30 @@
           "value": "用同一个多项式控制所有非零起点的序列长度，将定理 1.2 所讨论的指数增长上界改进为多项式增长上界。"
         }
       },
+      "review": {
+        "boundary_cases": "A equal to 1, X, or X+1 gives the terminal pair at the first positive index and length 2. A equal to zero is outside the source domain.",
+        "correspondence": {
+          "conclusion": "The target asks for a single p in the natural polynomial ring with r_A at most p evaluated at the degree for every admissible A.",
+          "correspondence": "Natural parity indices encode the two source subsequences. On the nonzero domain natDegree is the ordinary degree and termination makes the natural infimum the least terminal index.",
+          "definitions": "Pages 3–4 give the two-element field, multiplier, root valuations and alternating polynomial recurrence. Theorem 1.2 specifies r_A=m+1.",
+          "hypotheses": "Only nonzeroness is required of the starting polynomial. Positivity applies to the recurrence step k and to the least terminal index m.",
+          "reviewer": "site-review-sOyv3DYAMd8gRuXQoIyhJ6zzFb-pnfM8LZx3Z-Ms5aE",
+          "scope": "The bound is the unnumbered Section 1 conjecture for arbitrary nonzero inputs. The Section 3 plateau and special-family conjectures have separate coordinates.",
+          "source_statement": "The unnumbered prediction on page 5 is that r_A is bounded by a polynomial in deg(A). Page 8 restates it for the maximum at fixed degree."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own dynamics. The separate proof cites the fixed TrureTuring claim. Definitional equality of the independently written and upstream dynamics is a topic CI check.",
+        "domains": "Inputs are elements of Polynomial (ZMod 2). Indices and degrees are natural numbers. The output polynomial is chosen in Polynomial Nat.",
+        "evidence": {
+          "audit_sha256": "ba8086e492e7d96e12416c34899e94199dc4796c00d109cfc97abe99c1af1442",
+          "owner_pull_request": 1,
+          "proposal_sha256": "40ce031429e357281a92fa78c6f4ddadcc2596537c86a374fc71b830ec05b366"
+        },
+        "nonvacuity": "Each natural degree occurs among nonzero binary polynomials. The source stabilization theorem supplies a terminal tail for each of them.",
+        "preparer": "site-publication-797a0782c17271eeefeb1e03781dd152ea9d4bd0",
+        "reviewer": "site-review-sOyv3DYAMd8gRuXQoIyhJ6zzFb-pnfM8LZx3Z-Ms5aE",
+        "source_sha256": "98c90690085a8ab82ab4f6b0d8bfc3d881998da406f4b92467281cfdac617742",
+        "target_digest": "53294b05b9a1b92db4ffed22535e842ccf64e132067fa5d9ad447a8a4959b1b4"
+      },
       "source": {
         "authors": [
           "Luis H. Gallardo",
@@ -35,7 +59,7 @@
         "revision": "797a0782c17271eeefeb1e03781dd152ea9d4bd0",
         "sha256": "98c90690085a8ab82ab4f6b0d8bfc3d881998da406f4b92467281cfdac617742"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "53294b05b9a1b92db4ffed22535e842ccf64e132067fa5d9ad447a8a4959b1b4"
     }
   }
