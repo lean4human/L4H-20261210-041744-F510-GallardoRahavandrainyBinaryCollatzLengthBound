@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041744-F510-GallardoRahavandrainyBinaryCollatzLengthBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Work in $\\mathbb{F}_2[x]$ and put $M_1=x^2+x+1$. For a nonzero polynomial $S$, write $v_x(S)$ and $v_{x+1}(S)$ for the multiplicities of the linear factors $x$ and $x+1$. Define the odd part by\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$\nFor a nonzero starting polynomial $A$, set $A_0=A$ and $A_1=\\operatorname{odd}(A)$. For each $k\\ge 1$, set\n$$\nA_{2k}=1+M_1A_{2k-1},\\qquad\nA_{2k+1}=\\operatorname{odd}(A_{2k}).\n$$\nLet $m$ be the least positive integer such that $A_{2k}=x(x+1)$ and $A_{2k+1}=1$ for every $k\\ge m$, and set $r_A=m+1$ using the convention of Theorem 1.2.\n\nDoes there exist a single polynomial $p\\in\\mathbb{N}[t]$ such that $r_A\\le p(\\deg A)$ for every $A\\in\\mathbb{F}_2[x]\\setminus\\{0\\}$?",
+          "title": "Gallardo–Rahavandrainy’s polynomial length bound for binary polynomial Collatz sequences",
+          "value": "A single polynomial upper bound controls the length for every nonzero input and improves the exponential growth bound discussed in Theorem 1.2."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb{F}_2[x]$ 中令 $M_1=x^2+x+1$。对非零多项式 $S$，记 $v_x(S)$ 和 $v_{x+1}(S)$ 分别为一次因子 $x$ 和 $x+1$ 的重数。定义 $S$ 的奇部分为\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$\n对非零起始多项式 $A$，令 $A_0=A$、$A_1=\\operatorname{odd}(A)$。对每个 $k\\ge 1$，令\n$$\nA_{2k}=1+M_1A_{2k-1},\\qquad\nA_{2k+1}=\\operatorname{odd}(A_{2k}).\n$$\n设 $m$ 为使得每个 $k\\ge m$ 都满足 $A_{2k}=x(x+1)$ 且 $A_{2k+1}=1$ 的最小正整数，并沿用定理 1.2 的约定，令 $r_A=m+1$。\n\n是否存在同一个多项式 $p\\in\\mathbb{N}[t]$，使得对每个 $A\\in\\mathbb{F}_2[x]\\setminus\\{0\\}$ 都有 $r_A\\le p(\\deg A)$？",
+          "title": "Gallardo–Rahavandrainy 的二元多项式 Collatz 序列长度多项式上界",
+          "value": "用同一个多项式控制所有非零起点的序列长度，将定理 1.2 所讨论的指数增长上界改进为多项式增长上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Luis H. Gallardo",
+          "Olivier Rahavandrainy"
+        ],
+        "locator": "§1, p. 5, unnumbered prediction beginning “However, several computations suggest that here also”. It is restated for the maximum at fixed degree in §3, p. 8.",
+        "path": "README.md",
+        "prior_credit": "Gallardo and Rahavandrainy establish eventual stabilization in Theorem 1.2 and Corollary 2.9. TrureTuring proves the uniform polynomial bound in D5.S1.Recurrence.GallardoRahavandrainyCollatzLengthBound.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7, with the witness p(t) = t² + 2. The same module proves the sharper estimate r_A ≤ 2 + ⌊deg(A)²/4⌋ in rA_quadratic.",
+        "revision": "797a0782c17271eeefeb1e03781dd152ea9d4bd0",
+        "sha256": "98c90690085a8ab82ab4f6b0d8bfc3d881998da406f4b92467281cfdac617742"
+      },
+      "state": "preparing",
+      "target_digest": "53294b05b9a1b92db4ffed22535e842ccf64e132067fa5d9ad447a8a4959b1b4"
+    }
+  }
 }
